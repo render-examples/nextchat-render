@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+#
+# NextChat on Render: https://github.com/ChatGPTNextWeb/NextChat
+# One stateless web service. Chats are stored in each user's browser.
+services:
+  - type: web
+    name: nextchat
+    runtime: docker
+    plan: starter
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/config
+    autoDeployTrigger: commit
+    envVars:
+      # Access password. Anyone who wants to use your server-side API keys
+      # must enter it. Find the generated value in the Environment tab.
+      # Separate multiple codes with commas.
+      - key: CODE
+        generateValue: true
+      # Provider keys. Set at least one.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      # Ignore settings passed in URLs (?settings=...). Otherwise a crafted
+      # link can point a user's client at another API endpoint.
+      - key: DISABLE_FAST_LINK
+        value: "1"
